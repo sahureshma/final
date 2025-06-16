@@ -49,10 +49,10 @@
 }
 
 .stocknewsss-image {
-  width: 700px;
+  width: 80%;
   border-radius: 8px;
 
-  height: 350px;
+  height: 390px;
   margin-left: 100px;
   margin-top: 10px;
 }
@@ -145,25 +145,84 @@
 .negative {
   color: red;
 }
-
-/* Remove bullet points and left padding/margin for <ul> and <ol> */
 .custommmul,
 .custommmol {
   list-style-type: none;
   padding-left: 0;
   margin-left: 0;
 }
-
-/* Also reset <li> to prevent inherited styles */
 .custommmli {
-  list-style-type: none;
-  padding-left: 0;
-  margin-left: 0;
+  display: block;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  list-style: none !important;
+}
+
+
+
+/* Remove bullet points and left padding/margin for <ul> and <ol> */
+
+
+
+/* Table Base Style */
+.custommm-table {
+  width: 90%;
+  border-collapse: separate; /* Needed for border radius to work */
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 60px;
+  margin-left: 55px;
+margin-bottom: 70px;
  
 }
-.custommmh2{
-  font-size: 15px;
+
+/* Header Style */
+.custommm-th {
+  background-color: #24b676 !important;
+  color: white !important;
+  font-weight: bold;
+  padding: 0px !important;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  border-left: none;
+  border-right: none;
 }
+
+/* Data Cell Style */
+.custommm-table td {
+  padding: 0px !important;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  border-left: none;
+  border-right: none;
+}
+
+/* Striped Rows */
+.custommm-table tr:nth-child(even) td {
+  background-color: rgba(224, 238, 235, 0.59);
+}
+
+/* Rounded Corners */
+.custommm-table tr:first-child th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.custommm-table tr:first-child th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.custommm-table tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+.custommm-table tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+
 
 @media (min-width: 2500px) {
   .stocknewsss {
@@ -190,6 +249,7 @@
 
   .stocknewsss-headline {
     font-size: 22px;
+       
   }
 
   .stocknewsss-description {
@@ -213,10 +273,11 @@
     padding: 20px;
     background-color: #fbf7f7;
   }
+
 }
 
 /* Tablets (768px - 1023px) */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (max-width: 768px)  {
   .stocknewsss {
     max-width: 90%;
     padding: 15px;
@@ -238,7 +299,12 @@
 
   .stocknewsss-headline {
     font-size: 18px;
+     margin-left: 40px;
   }
+  .stocknewsssheadone {
+    font-size: 24px;
+    margin-left: 40px;
+}
 
   .stocknewsss-trading-info {
     display: flex;
@@ -250,6 +316,19 @@
     padding: 20px;
     background-color: #fbf7f7;
   }
+  .custommm-table {
+  width: 90%;
+  border-collapse: separate; /* Needed for border radius to work */
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 60px;
+  margin-left: 35px;
+margin-bottom: 40px;
+ 
+}
+
 }
 
 /* Mobile Devices (Below 768px) */
@@ -274,6 +353,7 @@
     width: 100%;
     text-align: left;
   }
+
 }
 
 
@@ -326,7 +406,39 @@
     /* Ensure this comes below the headline */
     margin-top: 5px;
   }
+  .custommm-table {
+  width: 100%;
+  border-collapse: separate; /* Needed for border radius to work */
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
 
+  margin-top: 60px;
+  margin-left: 5px;
+margin-bottom: 40px;
+ 
+}
+.custommm-th {
+    background-color: #24b676 !important;
+    color: white !important;
+    font-weight: bold;
+    padding: 0px !important;
+    text-align:center;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    border-left: none;
+    border-right: none;
+    font-size: 13px;
+}
+.custommm-table td {
+    padding: 0px !important;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    border-left: none;
+    border-right: none;
+        font-size: 13px;
+}
   .stocknewsss-subtextt {
     width: 100%;
     font-size: 13px;
@@ -377,7 +489,7 @@
     margin-left: 0px;
     margin-right: auto;
     font-size: 18px;
-    margin-top: -10px;
+    margin-top: 105px;
     margin-bottom: -1px;
   }
   .newsscolumnn {
@@ -390,6 +502,7 @@
     font-weight: bold;
     font-size: 15px;
 }
+
 }
 
 @media (max-width: 320px) {
@@ -402,7 +515,18 @@
     align-items: flex-start;
     margin-left: 15px;
   }
+  .custommm-table {
+  width: 100%;
+  border-collapse: separate; /* Needed for border radius to work */
+  border-spacing: 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
 
+  margin-top: 60px;
+  margin-left: 0px;
+margin-bottom: 40px;
+ 
+}
   .stocknewsss-description {
     font-size: 12px;
     margin-left: auto;

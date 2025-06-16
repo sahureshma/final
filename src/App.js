@@ -265,6 +265,7 @@ import RiskConcernPage from "./Stockresearchreportnew/RiskConcernPage/RiskConcer
 import StockCard from "./Stockresearchreportnew/Companyname/Companyname";
 import ResearchDashboard from "./Stockresearchreportnew/ResearchDashboard/ResearchDashboard";
 import Researchnewallcall from "./Stockresearchreportnew/Researchnewallcall/Researchnewallcall";
+import Invoicedownloadpage from "./myprofile/InvoiceDownloadPage/Invoicedownloadpage";
 
 
 function App() {
@@ -904,6 +905,8 @@ function App() {
                 <Route path="/riskConcernPage" element={<RiskConcernPage/>} />
                <Route path="/stockCard" element={<StockCard/>} />
                 <Route path="/researchnewallcall/:id/:title/:sector" element={<Researchnewallcall/>} />
+                
+                 <Route path="/invoicedownloadpage" element={<Invoicedownloadpage/>} />
 
 
 

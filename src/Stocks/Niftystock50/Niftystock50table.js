@@ -312,9 +312,12 @@ const Nifty50screenerStockList = () => {
                 </tr>
               </thead>
               <tbody>
+                
                 {currentStocks.map((stock, index) => (
                   <tr key={index} className="screener-row">
-                    <td className={`symbol-cell ${activeTab === "Symbol" ? "active-column" : ""}`}>
+                    <td className={`symbol-cell ${activeTab === "Symbol" ? "active-column" : ""}`} style={{cursor:"pointer"}} onClick={() => {
+                        navigate(`/stockhandle/${stock.id}`, { state: { stock } });
+                      }}>
                       <img src={stock.icon} alt={`${stock.symbol} logo`} className="company-icon" />
                       {stock.symbol}
                     </td>

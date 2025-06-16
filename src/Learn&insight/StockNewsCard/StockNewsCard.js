@@ -61,6 +61,14 @@ const StockNewsCard = () => {
 
     return () => clearInterval(interval);
   }, [stockPrice]);
+const rawHtml=article?.content || "";
+  const preProcessedHtml = rawHtml.replace(
+  /<table[^>]*>(.*?)<tr>(.*?)<\/tr>/is,
+  (match, tableStart, firstRow) => {
+    const thRow = firstRow.replace(/<td/gi, "<th").replace(/<\/td>/gi, "</th>");
+    return match.replace(firstRow, thRow);
+  }
+);
 
   const rawDate = article?.created_at;
   const currentDate = rawDate ? new Date().toLocaleString('en-GB', {
@@ -82,22 +90,22 @@ const StockNewsCard = () => {
     />
   </div></div>;
 
-  const sanitizedContent = sanitizeHtml(article?.content || "", {
-  allowedTags: ["h2", "p", "ol", "ul", "li", "strong", "table", "tr", "td", "th"],
+  
+
+  const sanitizedContent = sanitizeHtml(preProcessedHtml, {
+    
+  allowedTags: ["h2", "p", "ol", "li", "strong", "table", "tr", "td", "th"],
   allowedAttributes: {
-    "*": [],
     h2: ["style"],
     p: ["style"],
     ol: ["style"],
-    ul: ["style"],
-    li: ["style"],
+    li: ["style", "class"],
     strong: ["style"],
-    table: ["style"],
-    tr: ["style"],
-    td: ["style"],
-    th: ["style"],
+    table: ["style", "class"],
+    tr: ["style", "class"],
+    td: ["style", "class"],
+    th: ["style", "class"],
   },
-
   transformTags: {
     table: (tagName, attribs) => ({
       tagName: "table",
@@ -127,22 +135,27 @@ const StockNewsCard = () => {
       tagName: "ol",
       attribs: { ...attribs, class: "custommmol" },
     }),
-    ul: (tagName, attribs) => ({
-      tagName: "ul",
-      attribs: { ...attribs, class: "custommmul" },
+     p: (tagName, attribs) => ({
+      tagName: "p",
+      attribs: { ...attribs, class: "custommmp" },
+    }),
+     strong: (tagName, attribs) => ({
+      tagName: "strong",
+      attribs: { ...attribs, class: "custommmstrong" },
     }),
   },
 });
+
 
   return (
     <div>
       <div className="stocknewsss">
         <h2 className='stocknewsssheadone'>Stock News</h2>
         <h2 className="stocknewsss-headline">{article.title}</h2>
-        <p className="stocknewsss-subtext"> <MdDateRange className="dateipocard" /> Published on {new Date(article.created_at).toLocaleDateString()}</p>
+        <p1 className="stocknewsss-subtext"> <MdDateRange className="dateipocard" /> Published on {new Date(article.created_at).toLocaleDateString()}</p1>
         <img src={article.image_url} alt="Stock News" className="stocknewsss-image" />
 
-        <div className="stocknewsss-stock-section">
+       {/* <div className="stocknewsss-stock-section">
           <div>
             <h3 className="stocknewsss-company-name">{article.company_name || "Unknown Company"}</h3>
           </div>
@@ -168,15 +181,17 @@ const StockNewsCard = () => {
               </label>
             </div>
           </div>
-        </div>
+        </div>*/}
 
         {/*<p className="stocknewsss-description">
           {article.content || `No detailed description available for this article.`}
         </p>*/}
-        <div dangerouslySetInnerHTML={{ __html: sanitizedContent }}></div>
+        <div
+          className="main-contenttt" dangerouslySetInnerHTML={{ __html: sanitizedContent }}></div>
 
-        <Navbar />
+       <Navbar />
       </div>
+       
       <FooterForAllPage />
     </div>
   );

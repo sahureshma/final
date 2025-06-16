@@ -20,7 +20,9 @@
   height: 500px; 
 
 }
-
+.symbol-cell:hover{
+  color: #24b676;
+}
 .tabnifty50-button.active {
   background: #24b676; /* Active background color */
   color: #fff; /* Active text color */
