@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../Navbar/Navbar";
 import { FaCaretDown, FaCaretUp } from "react-icons/fa"; // Import the icons
@@ -6,9 +6,10 @@ import FooterForAllPage from "../../FooterForAllPage/FooterForAllPage";
 import Flexdirect from "../Flexdirect/Flexdirect";
 import Meta from "../../Meta";
 import { useLocation } from "react-router-dom";
+import { API_BASE_URL } from "../../config";
 
 // Sample data with additional fields (rating, riskometer, returns)
-const fundDataregularflex = [
+/*const fundDataregularflex = [
   {
     name: "Parag Parikh Flexi Cap Fund",
     nav: "₹90.00",  // New NAV value
@@ -180,7 +181,7 @@ const fundDataregularflex = [
     threeYearReturn: "24.12%",
     fiveYearReturn: "26.78%",
   },
-];
+];*/
 
 
 const Flexregular = () => {
@@ -191,7 +192,30 @@ const Flexregular = () => {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
   const [currentPage, setCurrentPage] = useState(1);
   const recordsPerPage = 10;
+  const [fundDataregularflex, setfundDataregularflex]= useState([])
   const totalPages = Math.max(1, Math.ceil((fundDataregularflex?.length || 0) / recordsPerPage));
+
+  useEffect(() => {
+    const fetchdata = async () => {
+      const response = await fetch(`${API_BASE_URL}/mutualFunds/flexfunds`)
+      const data = await response.json()
+
+      const formateddata = data.data.map(each => ({
+        name: each.name,
+        nav: each.nav,  // New NAV value
+        url: "/mutual-funds/top-rated-mutual-funds",
+        aum: each.aum_crore,
+        sip: each.sip_amount,
+        expenseRatio: each.expense_ratio,  // New expense ratio
+        oneYearReturn: each.return_1yr,
+        threeYearReturn: each.return_3yr,
+        fiveYearReturn: each.return_5yr,
+      }))
+      setfundDataregularflex(formateddata)
+
+    }
+    fetchdata()
+  }, [])
 
   const sortedData = () => {
     if (!sortConfig.key) return fundDataregularflex;
@@ -315,13 +339,13 @@ const Flexregular = () => {
                         {fund.name}
                       </a>
                     </td>
-                    <td>{fund.nav}</td>
-                    <td>{fund.aum}</td>
-                    <td>{fund.sip}</td>
-                    <td>{fund.expenseRatio}</td>
-                    <td>{fund.oneYearReturn}</td>
-                    <td>{fund.threeYearReturn}</td>
-                    <td>{fund.fiveYearReturn}</td>
+                    <td>₹{fund.nav}</td>
+                    <td>₹{fund.aum}</td>
+                    <td>₹{fund.sip}</td>
+                    <td>{fund.expenseRatio}%</td>
+                    <td>{fund.oneYearReturn}%</td>
+                    <td>{fund.threeYearReturn}%</td>
+                    <td>{fund.fiveYearReturn}%</td>
                   </tr>
                 ))}
               </tbody>
