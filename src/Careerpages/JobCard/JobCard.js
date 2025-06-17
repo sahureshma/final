@@ -76,7 +76,6 @@ const JobCard = () => {
                 <li>Bachelor's in Finance, Commerce, Economics or related field</li>
                 <li>Strong understanding of financial statements, ratios, and valuation techniques</li>
                 <li>Excellent research and writing skills</li>
-                <li>Familiarity with tools like Screener, MoneyControl, Trendlyne, or TIKR</li>
                 <li>Bonus: Experience with Excel, Power BI, or financial modeling</li>
               </ul>
             </section>

@@ -4,6 +4,7 @@ import Navbar from "../../Navbar/Navbar";
 import { FaCaretDown, FaCaretUp } from "react-icons/fa"; // Import the icons
 import FooterForAllPage from "../../FooterForAllPage/FooterForAllPage";
 import { API_BASE_URL } from "../../config";
+import { Link } from "react-router-dom";
 
 
 // Sample data
@@ -180,38 +181,39 @@ import { API_BASE_URL } from "../../config";
       fiveYearReturn: "26.78%",
     },
   ];*/
-  
+
 
 const Flexdirect = () => {
   const navigate = useNavigate();
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
   const [currentPage, setCurrentPage] = useState(1);
-    const recordsPerPage = 10;
-    const [fundDataflex, setfundDataflex]= useState([])
-      const totalPages = Math.max(1, Math.ceil((fundDataflex?.length || 0) / recordsPerPage));
-    
-      useEffect(() => {
-        const fetchdata = async () => {
-          const response = await fetch(`${API_BASE_URL}/mutualFunds/flexfundsdirect`)
-          const data = await response.json()
-    
-          const formateddata = data.data.map(each => ({
-            name: each.name,
-            nav: each.nav,  // New NAV value
-            url: "/mutual-funds/top-rated-mutual-funds",
-            aum: each.aum_crore,
-            sip: each.sip_amount,
-            expenseRatio: each.expense_ratio,  // New expense ratio
-            oneYearReturn: each.return_1yr,
-            threeYearReturn: each.return_3yr,
-            fiveYearReturn: each.return_5yr,
-          }))
-          setfundDataflex(formateddata)
-    
-        }
-        fetchdata()
-      }, [])
-  
+  const recordsPerPage = 10;
+  const [fundDataflex, setfundDataflex] = useState([])
+  const totalPages = Math.max(1, Math.ceil((fundDataflex?.length || 0) / recordsPerPage));
+
+  useEffect(() => {
+    const fetchdata = async () => {
+      const response = await fetch(`${API_BASE_URL}/mutualFunds/flexfundsdirect`)
+      const data = await response.json()
+
+      const formateddata = data.data.map(each => ({
+        id : each.id,
+        name: each.name,
+        nav: each.nav,  // New NAV value
+        url: "/mutual-funds/top-rated-mutual-funds",
+        aum: each.aum_crore,
+        sip: each.sip_amount,
+        expenseRatio: each.expense_ratio,  // New expense ratio
+        oneYearReturn: each.return_1yr,
+        threeYearReturn: each.return_3yr,
+        fiveYearReturn: each.return_5yr,
+      }))
+      setfundDataflex(formateddata)
+
+    }
+    fetchdata()
+  }, [])
+
 
   const sortedData = () => {
     if (!sortConfig.key) return fundDataflex;
@@ -265,79 +267,74 @@ const Flexdirect = () => {
 
   return (
     <div>
-      
 
-        <table className="funds-table">
-          <thead>
-            <tr className="funds-table-header">
-              <th onClick={() => handleSort("name")}>Funds</th>
-              <th onClick={() => handleSort("nav")}>
-                NAV (₹) {renderSortIcons("nav")}
-              </th>
-              <th onClick={() => handleSort("aum")}>
-                AUM (Cr) {renderSortIcons("aum")}
-              </th>
-              <th onClick={() => handleSort("sip")}>
-                SIP Amount {renderSortIcons("sip")}
-              </th>
-              <th onClick={() => handleSort("expenseRatio")}>
-                Exp. Ratio (%) {renderSortIcons("expenseRatio")}
-              </th>
-              <th onClick={() => handleSort("oneYearReturn")}>
-                1Y (%) {renderSortIcons("oneYearReturn")}
-              </th>
-              <th onClick={() => handleSort("threeYearReturn")}>
-                3Y (%) {renderSortIcons("threeYearReturn")}
-              </th>
-              <th onClick={() => handleSort("fiveYearReturn")}>
-                5Y (%) {renderSortIcons("fiveYearReturn")}
-              </th>
+
+      <table className="funds-table">
+        <thead>
+          <tr className="funds-table-header">
+            <th onClick={() => handleSort("name")}>Funds</th>
+            <th onClick={() => handleSort("nav")}>
+              NAV (₹) {renderSortIcons("nav")}
+            </th>
+            <th onClick={() => handleSort("aum")}>
+              AUM (Cr) {renderSortIcons("aum")}
+            </th>
+            <th onClick={() => handleSort("sip")}>
+              SIP Amount {renderSortIcons("sip")}
+            </th>
+            <th onClick={() => handleSort("expenseRatio")}>
+              Exp. Ratio (%) {renderSortIcons("expenseRatio")}
+            </th>
+            <th onClick={() => handleSort("oneYearReturn")}>
+              1Y (%) {renderSortIcons("oneYearReturn")}
+            </th>
+            <th onClick={() => handleSort("threeYearReturn")}>
+              3Y (%) {renderSortIcons("threeYearReturn")}
+            </th>
+            <th onClick={() => handleSort("fiveYearReturn")}>
+              5Y (%) {renderSortIcons("fiveYearReturn")}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {currentData.map((fund, idx) => (
+            <tr key={idx} className="funds-table-row">
+              <td>
+                <Link to={`/mutualfundgrowth/${fund.id}`} className="fund-name-link">
+                  {fund.name}
+                </Link>
+              </td>
+              <td>₹{fund.nav}</td>
+              <td>₹{fund.aum}</td>
+              <td>₹{fund.sip}</td>
+              <td>{fund.expenseRatio}%</td>
+              <td>{fund.oneYearReturn}%</td>
+              <td>{fund.threeYearReturn}%</td>
+              <td>{fund.fiveYearReturn}%</td>
             </tr>
-          </thead>
-          <tbody>
-            {currentData.map((fund, idx) => (
-              <tr key={idx} className="funds-table-row">
-                <td>
-                  <a
-                    href={fund.url || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="fund-name-link"
-                  >
-                    {fund.name}
-                  </a>
-                </td>
-                <td>₹{fund.nav}</td>
-                <td>₹{fund.aum}</td>
-                <td>₹{fund.sip}</td>
-                <td>{fund.expenseRatio}%</td>
-                <td>{fund.oneYearReturn}%</td>
-                <td>{fund.threeYearReturn}%</td>
-                <td>{fund.fiveYearReturn}%</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-       <div className="pagination-topratedcontainer">
-                <div className="pagination-topratedwrapper">
-                  <div className="pagination-topratedinfo">
-                    {`Showing ${indexOfFirstItem + 1} to ${indexOfLastItem} of ${fundDataflex.length} records`}
-                  </div>
-                  <div className="pagination-topratedcontainer-buttons">
-                    <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}>&lt;</button>
-                    {[...Array(totalPages)].map((_, i) => (
-                      <button key={i + 1} onClick={() => handlePageChange(i + 1)}
-                        className={currentPage === i + 1 ? "active" : ""}>
-                        {i + 1}
-                      </button>
-                    ))}
-                    <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>&gt;</button>
-                  </div>
-                </div>
-              </div>
-            
+          ))}
+        </tbody>
+      </table>
+      <div className="pagination-topratedcontainer">
+        <div className="pagination-topratedwrapper">
+          <div className="pagination-topratedinfo">
+            {`Showing ${indexOfFirstItem + 1} to ${indexOfLastItem} of ${fundDataflex.length} records`}
           </div>
-        );
-      };
+          <div className="pagination-topratedcontainer-buttons">
+            <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}>&lt;</button>
+            {[...Array(totalPages)].map((_, i) => (
+              <button key={i + 1} onClick={() => handlePageChange(i + 1)}
+                className={currentPage === i + 1 ? "active" : ""}>
+                {i + 1}
+              </button>
+            ))}
+            <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>&gt;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+};
 
 export default Flexdirect;

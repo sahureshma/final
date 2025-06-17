@@ -287,6 +287,14 @@ const Stockcalender = () => {
                 </div>
             </div>
             <div className="DashboardMainPagetable-table-containercalen">
+              {isLoading ? <div className='loader-cont'><ClipLoader
+                   cssOverride={override}
+                   size={35}
+                   data-testid="loader"
+                   loading={isLoading}
+                   speedMultiplier={1}
+                   color="green"
+                 /></div> :
             <table className="DashboardMainPagetable-tablee">
               <thead>
                 <tr>
@@ -321,14 +329,7 @@ const Stockcalender = () => {
                   </th>
                 </tr>
               </thead>
-             {isLoading ? <div className='loader-cont'><ClipLoader
-                    cssOverride={override}
-                    size={35}
-                    data-testid="loader"
-                    loading={isLoading}
-                    speedMultiplier={1}
-                    color="green"
-                  /></div> : 
+             
               <tbody>
                 {filterEarningsData.length > 0 ? (
                   currentStocks.map((row, index) => (
@@ -372,9 +373,9 @@ const Stockcalender = () => {
                     </td>
                   </tr>
                 )}
-              </tbody>}
+              </tbody>
 
-            </table>
+            </table>}
           </div>
           {/* Pagination Section */}
           <div className="pagination-containercalen">

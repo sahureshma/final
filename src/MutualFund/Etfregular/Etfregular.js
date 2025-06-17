@@ -7,6 +7,7 @@ import Etfdirect from "../Etfdirect/Etfdirect";
 import Meta from "../../Meta";
 import { useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../../config";
+import { Link } from "react-router-dom";
 
 // Sample data with additional fields (rating, riskometer, returns)
 /*const fundDataregularetf = [
@@ -321,14 +322,15 @@ const Etfregular = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [activetab, setactivetab] = useState('regular')
   const recordsPerPage = 10;
-  const [fundDataregularetf,setfundDataregularetf] = useState([])
+  const [fundDataregularetf, setfundDataregularetf] = useState([])
   const totalPages = Math.max(1, Math.ceil((fundDataregularetf?.length || 0) / recordsPerPage));
 
-  useEffect(()=>{
-    const fetchData= async ()=>{
-      const response= await fetch(`${API_BASE_URL}/mutualFunds/etfs`)
-      const data= await response.json()
-      const formatedData= data.data.map(each => ({
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await fetch(`${API_BASE_URL}/mutualFunds/etfs`)
+      const data = await response.json()
+      const formatedData = data.data.map(each => ({
+        fundId: each.id,
         name: each.fund_name,
         nav: each.nav,
         aum: each.aum_crore,
@@ -338,7 +340,7 @@ const Etfregular = () => {
         threeYearReturn: each.return_3yr,
         fiveYearReturn: each.return_5yr,
       }))
-      setfundDataregularetf(formatedData) 
+      setfundDataregularetf(formatedData)
     }
     fetchData()
   }, [])
@@ -457,14 +459,9 @@ const Etfregular = () => {
                 {currentData.map((fund, idx) => (
                   <tr key={idx} className="funds-table-row">
                     <td>
-                      <a
-                        href={fund.url || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="fund-name-link"
-                      >
+                      <Link to={`/mutualfundgrowth/${fund.fundId}`} className="fund-name-link">
                         {fund.name}
-                      </a>
+                      </Link>
                     </td>
                     <td>{fund.nav}</td>
                     <td>{fund.aum} Cr.</td>

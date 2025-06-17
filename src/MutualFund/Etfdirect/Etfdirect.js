@@ -244,6 +244,7 @@ const Etfdirect = () => {
       const response = await fetch(`${API_BASE_URL}/mutualFunds/etfsdirect`)
       const data = await response.json()
       const formatedData = data.data.map(each => ({
+        fundId: each.id,
         name: each.fund_name,
         nav: each.nav,  // Example NAV
         aum: each.aum_crore,
@@ -340,19 +341,9 @@ const Etfdirect = () => {
           {currentData.map((fund, idx) => (
             <tr key={idx} className="funds-table-row">
               <td>
-                {fund.url ? (<a
-                  href={fund.url || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fund-name-link"
-                >
+                <Link to={`/mutualfundgrowth/${fund.fundId}`} className="fund-name-link">
                   {fund.name}
-                </a>
-                ) : (
-                  <Link to={`/mutualfundgrowth/${fund.FundID}`} className="fund-name-link">
-                    {fund.name}
-                  </Link>
-                )}
+                </Link>
               </td>
               <td>{fund.nav}</td>
               <td>{fund.aum} Cr.</td>

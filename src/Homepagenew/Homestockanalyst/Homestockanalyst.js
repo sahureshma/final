@@ -211,6 +211,14 @@ const Homestockanalyst = () => {
         {/* Table */}
         
 <div className="DashboardMainPagetable-table-container">
+  {isLoading ? <div className='loader-cont'><ClipLoader
+                   cssOverride={override}
+                   size={35}
+                   data-testid="loader"
+                   loading={isLoading}
+                   speedMultiplier={1}
+                   color="green"
+                 /></div> :
 <table className="DashboardMainPagetable-tableeee">
           <thead>
   <tr>
@@ -289,14 +297,7 @@ const Homestockanalyst = () => {
     <th style={{ height: '40px', padding: '8px'}}>Analyst Rating</th>
   </tr>
 </thead>
-{isLoading ? <div className='loader-cont'><ClipLoader
-                    cssOverride={override}
-                    size={35}
-                    data-testid="loader"
-                    loading={isLoading}
-                    speedMultiplier={1}
-                    color="green"
-                  /></div> : 
+
 <tbody>
   {currentStocks.map((stock, index) => (
     <tr key={index}>
@@ -343,10 +344,10 @@ const Homestockanalyst = () => {
       </td>
     </tr>
   ))}
-</tbody>}
+</tbody>
 
 
-          </table>
+          </table>}
         </div>
 
         {/* Pagination */}
