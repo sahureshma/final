@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../../Navbar/Navbar";
-import { FaCaretDown, FaCaretUp } from "react-icons/fa"; // Import the icons
-import FooterForAllPage from "../../FooterForAllPage/FooterForAllPage";
+import { FaCaretDown, FaCaretUp } from "react-icons/fa";
+import { API_BASE_URL } from "../../config";
+import { Link } from "react-router-dom";
 
 
 // Sample data with additional fields (rating, riskometer, returns)
-const fundDatadirectetf = [
+/*const fundDatadirectetf = [
   {
     name: "Quantum Nifty 50 ETF",
     nav: "105.00",  // Example NAV
@@ -227,7 +227,7 @@ const fundDatadirectetf = [
     threeYearReturn: "13.76%",
     fiveYearReturn: "18.19%",
   },
-];
+];*/
 
 
 const Etfdirect = () => {
@@ -236,7 +236,27 @@ const Etfdirect = () => {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
   const [currentPage, setCurrentPage] = useState(1);
   const recordsPerPage = 10;
+  const [fundDatadirectetf, setfundDatadirectetf] = useState([])
   const totalPages = Math.max(1, Math.ceil((fundDatadirectetf?.length || 0) / recordsPerPage));
+
+  useEffect(() => {
+    const ftchDatadirect = async () => {
+      const response = await fetch(`${API_BASE_URL}/mutualFunds/etfsdirect`)
+      const data = await response.json()
+      const formatedData = data.data.map(each => ({
+        name: each.fund_name,
+        nav: each.nav,  // Example NAV
+        aum: each.aum_crore,
+        sip: each.sip_amount,
+        expenseRatio: each.expense_ratio,  // Example Expense Ratio
+        oneYearReturn: each.return_1yr,
+        threeYearReturn: each.return_3yr,
+        fiveYearReturn: each.return_5yr
+      }))
+      setfundDatadirectetf(formatedData)
+    }
+    ftchDatadirect()
+  }, [])
 
   const sortedData = () => {
     if (!sortConfig.key) return fundDatadirectetf;
@@ -320,7 +340,7 @@ const Etfdirect = () => {
           {currentData.map((fund, idx) => (
             <tr key={idx} className="funds-table-row">
               <td>
-                <a
+                {fund.url ? (<a
                   href={fund.url || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -328,14 +348,19 @@ const Etfdirect = () => {
                 >
                   {fund.name}
                 </a>
+                ) : (
+                  <Link to={`/mutualfundgrowth/${fund.FundID}`} className="fund-name-link">
+                    {fund.name}
+                  </Link>
+                )}
               </td>
               <td>{fund.nav}</td>
-              <td>{fund.aum}</td>
+              <td>{fund.aum} Cr.</td>
               <td>{fund.sip}</td>
-              <td>{fund.expenseRatio}</td>
-              <td>{fund.oneYearReturn}</td>
-              <td>{fund.threeYearReturn}</td>
-              <td>{fund.fiveYearReturn}</td>
+              <td>{fund.expenseRatio}%</td>
+              <td>{fund.oneYearReturn}%</td>
+              <td>{fund.threeYearReturn}%</td>
+              <td>{fund.fiveYearReturn}%</td>
             </tr>
           ))}
         </tbody>

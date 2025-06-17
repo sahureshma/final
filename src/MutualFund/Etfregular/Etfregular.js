@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../../Navbar/Navbar";
 import { FaCaretDown, FaCaretUp } from "react-icons/fa"; // Import the icons
@@ -6,9 +6,10 @@ import FooterForAllPage from "../../FooterForAllPage/FooterForAllPage";
 import Etfdirect from "../Etfdirect/Etfdirect";
 import Meta from "../../Meta";
 import { useLocation } from "react-router-dom";
+import { API_BASE_URL } from "../../config";
 
 // Sample data with additional fields (rating, riskometer, returns)
-const fundDataregularetf = [
+/*const fundDataregularetf = [
   {
     name: "Bank of India Small Cap Fund",
     nav: "52.00",
@@ -309,7 +310,7 @@ const fundDataregularetf = [
     threeYearReturn: "24.12%",
     fiveYearReturn: "26.78%",
   },
-];
+];*/
 
 
 const Etfregular = () => {
@@ -320,7 +321,27 @@ const Etfregular = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [activetab, setactivetab] = useState('regular')
   const recordsPerPage = 10;
+  const [fundDataregularetf,setfundDataregularetf] = useState([])
   const totalPages = Math.max(1, Math.ceil((fundDataregularetf?.length || 0) / recordsPerPage));
+
+  useEffect(()=>{
+    const fetchData= async ()=>{
+      const response= await fetch(`${API_BASE_URL}/mutualFunds/etfs`)
+      const data= await response.json()
+      const formatedData= data.data.map(each => ({
+        name: each.fund_name,
+        nav: each.nav,
+        aum: each.aum_crore,
+        sip: each.sip_amount,
+        expenseRatio: each.expense_ratio,
+        oneYearReturn: each.return_1yr,
+        threeYearReturn: each.return_3yr,
+        fiveYearReturn: each.return_5yr,
+      }))
+      setfundDataregularetf(formatedData) 
+    }
+    fetchData()
+  }, [])
 
 
   const sortedData = () => {
@@ -446,12 +467,12 @@ const Etfregular = () => {
                       </a>
                     </td>
                     <td>{fund.nav}</td>
-                    <td>{fund.aum}</td>
+                    <td>{fund.aum} Cr.</td>
                     <td>{fund.sip}</td>
-                    <td>{fund.expenseRatio}</td>
-                    <td>{fund.oneYearReturn}</td>
-                    <td>{fund.threeYearReturn}</td>
-                    <td>{fund.fiveYearReturn}</td>
+                    <td>{fund.expenseRatio}%</td>
+                    <td>{fund.oneYearReturn}%</td>
+                    <td>{fund.threeYearReturn}%</td>
+                    <td>{fund.fiveYearReturn}%</td>
                   </tr>
                 ))}
               </tbody>
