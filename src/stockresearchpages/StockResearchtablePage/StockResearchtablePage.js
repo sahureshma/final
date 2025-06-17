@@ -99,46 +99,7 @@ const StockResearchtablePage = () => {
     setCurrentPage(pageNumber);
   };
 
-  useEffect(() => {
-    if (isSubscribed && isLoading) {
-      setisloading(false)
-    } else {
-      setisloading(false)
-    }
-
-  const cookietoke = Cookies.get("jwtToken")
-      console.log(cookietoke)
-      const fetchTableData = async () => {
-        const response = await fetch(`${API_BASE_URL}/researchstocks`, {
-          method: "get",
-          headers: {
-            "Authorization": `Bearer ${cookietoke}`
-          },
-          credentials: 'include',
-        });
-        const data = await response.json()
-        const stocks = data[0]
-        console.log(stocks)
-        const formatedstocks = stocks.map((each) => (
-          {
-            date: each.date.split("T")[0],
-            symbol: each.symbol,
-            price: each.price_raw,
-            change: each.change_perc,
-            marketCap: each.market_cap,
-            target: each.target,
-            action: each.upside_downside,
-            rating: each.rating,
-            profitBooked: each.profit_booked,
-            image: each.icon,
-            pdfLink: `researchnewallcall/${each.research_stock_id}`
-          }
-        ))
-        setresearchStocks(formatedstocks)
-        setFilteredstock(formatedstocks)
-      }
-      fetchTableData()
-    }, [])
+  
   // Handle sorting
   const handleSortresearch = (key) => {
     const sortedstock = [...filteredstock].sort((a, b) => {
@@ -279,7 +240,10 @@ const StockResearchtablePage = () => {
               <td style={{ color: stock.rating === 'Buy' ? '#24b676' : 'red' }}>{stock.rating}</td>
               <td style={{ color: stock.profitBooked.includes('-') ? 'red' : '#24b676' }}>{stock.profitBooked}</td>
               <td>
-          <a href={stock.pdfLink} target="_blank" rel="noopener noreferrer" className="pdfstockresearch-link">
+          <a href={stock.pdfLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pdfstockresearch-link">
             View
           </a>
         </td>
