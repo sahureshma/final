@@ -233,6 +233,14 @@ const Dashboardstockindex = () => {
 
 
 <div className="DashboardMainPagetable-table-containerrrrr">
+  {isLoading ? <div className='loader-cont'><ClipLoader
+                   cssOverride={override}
+                   size={35}
+                   data-testid="loader"
+                   loading={isLoading}
+                   speedMultiplier={1}
+                   color="green"
+                 /></div> :
             <table className="DashboardMainPagetable-tablee">
         <thead>
           <tr>
@@ -269,14 +277,7 @@ const Dashboardstockindex = () => {
               <th>Clarification</th>
             </tr>
           </thead>
-          {isLoading ? <div className='loader-cont'><ClipLoader
-                    cssOverride={override}
-                    size={35}
-                    data-testid="loader"
-                    loading={isLoading}
-                    speedMultiplier={1}
-                    color="green"
-                  /></div> : 
+          
                   <tbody>
             {currentStocks.map((row) => (
               <tr key={row.id}>
@@ -308,8 +309,8 @@ const Dashboardstockindex = () => {
                 </td>
               </tr>
             ))}
-          </tbody>}
-        </table>
+          </tbody>
+        </table>}
       </div>
       {/* Pagination Section */}
       <div className="pagination-containerrin">
