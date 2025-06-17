@@ -279,7 +279,9 @@ const DashboardMainPagetable = () => {
                  /></div> : <tbody>
             {currentStocks.map((row) => (
               <tr key={row.id}>
-                <td>{row.company}</td>
+                <td  onClick={() => {
+                        navigate(`/stockhandle/${row.stock_id}`, { state: { row } });
+                      }} className="nametd">{row.company}</td>
                 <td>{row.ltp_inr}</td>
                 <td
                   className={

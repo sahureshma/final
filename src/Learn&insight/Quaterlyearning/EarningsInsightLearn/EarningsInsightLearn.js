@@ -377,7 +377,7 @@ const EarningsInsightLearn = () => {
         </div>
 
         {isloading ? (
-          <div className="loader-cont">
+          <div className="loader-contearn">
             <ClipLoader
               cssOverride={override}
               size={35}

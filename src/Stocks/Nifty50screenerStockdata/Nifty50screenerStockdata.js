@@ -366,7 +366,9 @@ const Nifty50screenerStockdatatable = () => {
           <tbody>
             {stocks.map((stock, index) => (
               <tr key={index} className="screener-row">
-                <td className="symbol-cell">
+                <td className="symbol-cell" onClick={() => {
+                        navigate(`/stockhandle/${stock.id}`, { state: { stock } });
+                      }} style={{cursor:"pointer"}}>
                   <img src={stock.icon} alt={`${stock.symbol} logo`} className="company-icon" />
                   {stock.symbol}
                 </td>

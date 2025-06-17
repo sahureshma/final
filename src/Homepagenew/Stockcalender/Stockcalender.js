@@ -334,7 +334,9 @@ const Stockcalender = () => {
                   currentStocks.map((row, index) => (
 
                     <tr key={index}>
-                      <td>
+                      <td  onClick={() => {
+                        navigate(`/stockhandle/${row.stock_id}`, { state: { row } });
+                      }} className="nametd">
                         <a href={row.url} target="_blank" rel="noopener noreferrer">
                           {row.company}
                         </a>

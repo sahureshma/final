@@ -9,6 +9,9 @@
     display: flex;
     gap: 10px;
 }
+.loader-contearn{
+    margin-left: 400px;
+}
 
 /* Header Section Styling */
 .earnings-insight-learn-header h1 {

@@ -9,7 +9,11 @@
   margin-top: -240px;
 
 }
+.loader-cont{
+margin-top: -150px;
+margin-left: 300px;
 
+}
 .pagination-sliderr {
   display: flex;
   justify-content: center; /* or space-between if you have multiple buttons */

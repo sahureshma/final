@@ -298,48 +298,52 @@ const Homestockanalyst = () => {
                     color="green"
                   /></div> : 
 <tbody>
-  {currentStocks.map((stock, index) => (
+  {currentStocks.map((row, index) => (
     <tr key={index}>
      <td 
-  className={`${activeTab === "company" ? "active-column" : ""}`}
+  className={`${activeTab === "company" ? "active-column" : "nametd"}`}
+ onClick={() => {
+  navigate(`/stockhandle/${row.stock_id}`, { state: {row } });
+}}
+
 >
-  {stock.company}
+  {row.company}
 </td>
 
       <td className={activeTab === "LTP" ? "active-column" : ""}>
-        {stock.ltp_inr}
+        {row.ltp_inr}
       </td>
       <td
         className={activeTab === "Change %" ? "active-column" : ""}
         style={{
-          color: parseFloat(stock.change_percent) > 0 ? "#24b676" : "red",
+          color: parseFloat(row.change_percent) > 0 ? "#24b676" : "red",
         }}
       >
-        {stock.change_percent}
+        {row.change_percent}
       </td>
       <td className={activeTab === "Market Cap" ? "active-column" : ""}>
-        {stock.market_cap_cr}
+        {row.market_cap_cr}
       </td>
       <td className={activeTab === "ROE" ? "active-column" : ""}>
-        {stock.roe}
+        {row.roe}
       </td>
       <td className={activeTab === "P/E" ? "active-column" : ""}>
-        {stock.pe}
+        {row.pe}
       </td>
       <td className={activeTab === "P/BV" ? "active-column" : ""}>
-        {stock.pbv}
+        {row.pbv}
       </td>
       <td className={activeTab === "EV/EBITDA" ? "active-column" : ""}>
-        {stock.ev_ebitda}
+        {row.ev_ebitda}
       </td>
       <td className={activeTab === "5Y Sales Gr" ? "active-column" : ""}>
-        {stock.sales_growth_5y}
+        {row.sales_growth_5y}
       </td>
       <td className={activeTab === "5Y Profit Gr" ? "active-column" : ""}>
-        {stock.profit_growth_5y}
+        {row.profit_growth_5y}
       </td>
       <td style={{ color: "#24b676", cursor: "pointer" }}>
-        {stock.clarification}
+        {row.clarification}
       </td>
     </tr>
   ))}

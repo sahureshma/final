@@ -2,6 +2,13 @@
   margin-left: 300px;
   margin-top: 40px;
 }
+.nametd{
+  cursor: pointer;
+
+}
+.nametd:hover{
+color: #24b676;
+}
 .DashboardMainPagetable-cardss {
   display: flex;
   flex-wrap: wrap;
