@@ -241,6 +241,14 @@ const DashboardMainPagetable = () => {
 
 
       <div className="DashboardMainPagetable-table-container">
+        {isLoading ? <div className='loader-cont'><ClipLoader
+                   cssOverride={override}
+                   size={35}
+                   data-testid="loader"
+                   loading={isLoading}
+                   speedMultiplier={1}
+                   color="green"
+                 /></div> :
         <table className="DashboardMainPagetable-tableeee">
           <thead>
             <tr>
@@ -269,14 +277,7 @@ const DashboardMainPagetable = () => {
               <th>Clarification</th>
             </tr>
           </thead>
-         {isLoading ? <div className='loader-cont'><ClipLoader
-                   cssOverride={override}
-                   size={35}
-                   data-testid="loader"
-                   loading={isLoading}
-                   speedMultiplier={1}
-                   color="green"
-                 /></div> : <tbody>
+          <tbody>
             {currentStocks.map((row) => (
               <tr key={row.id}>
                 <td  onClick={() => {
@@ -308,8 +309,8 @@ const DashboardMainPagetable = () => {
                 </td>
               </tr>
             ))}
-          </tbody>}
-        </table>
+          </tbody>
+        </table>}
       </div>
   
 

@@ -7,6 +7,7 @@ import Flexdirect from "../Flexdirect/Flexdirect";
 import Meta from "../../Meta";
 import { useLocation } from "react-router-dom";
 import { API_BASE_URL } from "../../config";
+import { Link } from "react-router-dom";
 
 // Sample data with additional fields (rating, riskometer, returns)
 /*const fundDataregularflex = [
@@ -192,7 +193,7 @@ const Flexregular = () => {
   const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
   const [currentPage, setCurrentPage] = useState(1);
   const recordsPerPage = 10;
-  const [fundDataregularflex, setfundDataregularflex]= useState([])
+  const [fundDataregularflex, setfundDataregularflex] = useState([])
   const totalPages = Math.max(1, Math.ceil((fundDataregularflex?.length || 0) / recordsPerPage));
 
   useEffect(() => {
@@ -201,9 +202,9 @@ const Flexregular = () => {
       const data = await response.json()
 
       const formateddata = data.data.map(each => ({
+        id: each.id,
         name: each.name,
         nav: each.nav,  // New NAV value
-        url: "/mutual-funds/top-rated-mutual-funds",
         aum: each.aum_crore,
         sip: each.sip_amount,
         expenseRatio: each.expense_ratio,  // New expense ratio
@@ -330,14 +331,9 @@ const Flexregular = () => {
                 {currentData.map((fund, idx) => (
                   <tr key={idx} className="funds-table-row">
                     <td>
-                      <a
-                        href={fund.url || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="fund-name-link"
-                      >
+                      <Link to={`/mutualfundgrowth/${fund.id}`} className="fund-name-link">
                         {fund.name}
-                      </a>
+                      </Link>
                     </td>
                     <td>₹{fund.nav}</td>
                     <td>₹{fund.aum}</td>
