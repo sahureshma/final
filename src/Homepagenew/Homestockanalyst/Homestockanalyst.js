@@ -355,70 +355,77 @@ const Homestockanalyst = () => {
 
         {/* Pagination */}
       
-      {/* Pagination Section */}
-<div className="pagination-containerreas">
-   <div className="pagination-infoore">
-            {`Showing ${indexOfFirstItem + 1} to ${indexOfLastItem} of ${
+              
+     <div className="pagination-containerreas">
+  <div className="pagination-infoore">
+    {`Showing ${indexOfFirstItem + 1} to ${indexOfLastItem} of ${
               stocks.length
             } records`}
-          </div>
+  </div>
 
-          <div className="pagination-sliderana">
-            <button
-              className="pagination-button"
-              disabled={currentPage === 1}
-              onClick={() => handlePageChange(currentPage - 1)}
-            >
-              &lt;
-            </button>
+  <div className="pagination-sliderana">
+    {/* Prev button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === 1}
+      onClick={() => handlePageChange(currentPage - 1)}
+    >
+      &lt;
+    </button>
 
-            {startPage > 1 && (
-              <>
-                <button
-                  className="pagination-button"
-                  onClick={() => handlePageChange(1)}
-                >
-                  1
-                </button>
-                {startPage > 2 }
-                  {startPage > 1000 && <span>...</span>}
-              </>
-            )}
+    {/* First page + leading dots */}
+    {startPage > 1 && (
+      <>
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(1)}
+        >
+          1
+        </button>
+        {startPage > 2 && <span className="pagination-dots">...</span>}
+      </>
+    )}
 
-            {Array.from({ length: endPage - startPage + 1 }, (_, i) => (
-              <button
-                key={startPage + i}
-                className={`pagination-button ${
-                  currentPage === startPage + i ? "active-page" : ""
-                }`}
-                onClick={() => handlePageChange(startPage + i)}
-              >
-                {startPage + i}
-              </button>
-            ))}
+    {/* Visible pages */}
+    {Array.from({ length: endPage - startPage + 1 }, (_, i) => {
+      const page = startPage + i;
+      return (
+        <button
+          key={page}
+          className={`pagination-button ${
+            page === currentPage ? "active-page" : ""
+          }`}
+          onClick={() => handlePageChange(page)}
+        >
+          {page}
+        </button>
+      );
+    })}
 
-            {endPage < totalPages && (
-              <>
-                {endPage < totalPages - 1 && <span>...</span>}
-                <button
-                  className="pagination-button"
-                  onClick={() => handlePageChange(totalPages)}
-                >
-                  {totalPages}
-                </button>
-              </>
-            )}
+    {/* Trailing dots + last page */}
+    {endPage < totalPages && (
+      <>
+        {endPage < totalPages - 1 && <span className="pagination-dots">...</span>}
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(totalPages)}
+        >
+          {totalPages}
+        </button>
+      </>
+    )}
 
-            <button
-              className="pagination-button"
-              disabled={currentPage === totalPages}
-              onClick={() => handlePageChange(currentPage + 1)}
-            >
-              &gt;
-            </button>
-          </div>
+    {/* Next button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === totalPages}
+      onClick={() => handlePageChange(currentPage + 1)}
+    >
+      &gt;
+    </button>
+  </div>
 </div>
-       
+
 
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback ,useMemo} from "react";
 import { PiCaretUpDownFill } from "react-icons/pi";
 import { LuShare2 } from "react-icons/lu";
 import { FaRegCalendarAlt } from "react-icons/fa";
@@ -33,7 +33,8 @@ const EarningsInsightLearn = () => {
   const [endDate, setEndDate] = useState(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [isloading, setisLoading] = useState(true);
-
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10; // Number of items per page
   const fetchQuarterlyEarnings = useCallback(async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/quaterlyEarnings/`, {
@@ -102,6 +103,39 @@ const EarningsInsightLearn = () => {
     [earningsData]
   );
 
+const indexOfLastItem = currentPage * itemsPerPage;
+const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+const currentStocks = sortedData.slice(indexOfFirstItem, indexOfLastItem);
+const totalPages = Math.ceil(sortedData.length / itemsPerPage);
+
+
+   // Pagination logic
+
+  
+    // Handle page changes
+    const handlePageChange = (pageNumber) => {
+      if (pageNumber >= 1 && pageNumber <= totalPages) {
+        setCurrentPage(pageNumber);
+      }
+    };
+  
+  // Function to fetch data from the backend
+    const { startPage, endPage } = useMemo(() => {
+    const maxVisiblePages = 3;
+  
+    // Start near current page, centered if possible
+    let start = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+    let end = start + maxVisiblePages - 1;
+  
+    // Ensure we don't exceed totalPages
+    if (end > totalPages) {
+      end = totalPages;
+      start = Math.max(1, end - maxVisiblePages + 1);
+    }
+  
+    return { startPage: start, endPage: end };
+  }, [currentPage, totalPages]);
+  
   const handleMcapOptionChange = useCallback(
     (option) => {
       setSelectedMcapOption(option);
@@ -377,7 +411,7 @@ const EarningsInsightLearn = () => {
         </div>
 
         {isloading ? (
-          <div className="loader-contearn">
+          <div className="loader-contee">
             <ClipLoader
               cssOverride={override}
               size={35}
@@ -446,7 +480,7 @@ const EarningsInsightLearn = () => {
             </thead>
 
             <tbody>
-              {sortedData.map((row, index) => (
+              {currentStocks.map((row, index) => (
                 <tr key={`${row.company_id}-${index}`}>
                   <td>{row.company_id}</td>
                   <td>
@@ -489,6 +523,76 @@ const EarningsInsightLearn = () => {
             </tbody>
           </table>
         )}
+
+
+
+     <div className="pagination-containerinsight">
+  <div className="pagination-infoo">
+    {`Showing ${indexOfFirstItem + 1} to ${Math.min(indexOfLastItem, sortedData.length)} of ${sortedData.length} records`}
+  </div>
+
+  <div className="pagination-slider">
+    {/* Prev button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === 1}
+      onClick={() => handlePageChange(currentPage - 1)}
+    >
+      &lt;
+    </button>
+
+    {/* First page + leading dots */}
+    {startPage > 1 && (
+      <>
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(1)}
+        >
+          1
+        </button>
+        {startPage > 2 && <span className="pagination-dots">...</span>}
+      </>
+    )}
+
+    {/* Visible pages */}
+    {Array.from({ length: endPage - startPage + 1 }, (_, i) => {
+      const page = startPage + i;
+      return (
+        <button
+          key={page}
+          className={`pagination-button ${
+            page === currentPage ? "active-page" : ""
+          }`}
+          onClick={() => handlePageChange(page)}
+        >
+          {page}
+        </button>
+      );
+    })}
+
+    {/* Trailing dots + last page */}
+    {endPage < totalPages && (
+      <>
+        {endPage < totalPages - 1 && <span className="pagination-dots">...</span>}
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(totalPages)}
+        >
+          {totalPages}
+        </button>
+      </>
+    )}
+
+    {/* Next button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === totalPages}
+      onClick={() => handlePageChange(currentPage + 1)}
+    >
+      &gt;
+    </button>
+  </div>
+</div>
 
         <Navbar />
       </div>

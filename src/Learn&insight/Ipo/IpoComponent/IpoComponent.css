@@ -4,7 +4,97 @@
     gap: 25px;
     margin-top: 10px;
   }
-  
+  .paginationipo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0 20px 0;
+  margin-left: 890px;
+}
+.loader-contee {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh; /* or 100vh if you want full screen center */
+  width: 100%;
+}
+
+.paginationipo button {
+  padding: 6px 12px;
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+
+}
+
+.paginationipo button:hover {
+  background-color: #ddd;
+}
+
+.paginationipo .active-page {
+  background-color: #24b676;
+  color: white;
+  font-weight: bold;
+}
+
+@media (max-width: 1379px) {
+.paginationipo {
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 20px 0;
+    margin-left: 780px;
+}
+}
+@media (min-width: 1380px) and (max-width: 1535px) {
+.paginationipo {
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 20px 0;
+    margin-left: 840px;
+}
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .paginationipo {
+        display: flex
+;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 30px 0 20px 0;
+        margin-left: 530px;
+    }
+}
+@media (max-width: 768px) {
+  .paginationipo {
+    flex-direction: row;
+    justify-content: center;
+  }
+    .paginationipo {
+        display: flex
+;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 30px 0 20px 0;
+        margin-left: 330px;
+        margin-right: -80px;
+    }
+}
+
   .ipopara {
     display: flex;
     align-items: center;
@@ -28,7 +118,7 @@
   /* Responsive Styles */
 @media (max-width: 768px) {
   .datetimeipo {
-    flex-direction: column; /* Ensure items are stacked vertically */
+   
     gap: 10px; /* Further reduce gap for mobile screens */
     margin-top: 5px; /* Reduce top margin */
   }
@@ -54,6 +144,14 @@
     gap: 10px; /* Further reduce gap for mobile screens */
     margin-top: 5px; /* Reduce top margin */
   }
+  .paginationipo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px auto 20px auto; /* auto horizontally centers */
+}
 
   .ipopara {
     font-size: 12px; /* Smaller font size for mobile screens */

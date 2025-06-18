@@ -298,7 +298,7 @@ const IpoDetails = () => {
   return (
     <>
       {isLoading ? (
-        <div className='loader-cont'>
+        <div className='loader-contee'>
           <ClipLoader
             cssOverride={override}
             size={35}

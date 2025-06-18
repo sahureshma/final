@@ -378,72 +378,85 @@ const Stockcalender = () => {
 
             </table>
           </div>
-          {/* Pagination Section */}
-          <div className="pagination-containercalen">
-            <div className="pagination-infocal">
-            {`Showing ${indexOfFirstItem + 1} to ${indexOfLastItem} of ${
-              sortedData.length
-            } records`}
-          </div>
+         
 
-          <div className="pagination-sliderr">
-            <button
-              className="pagination-button"
-              disabled={currentPage === 1}
-              onClick={() => handlePageChange(currentPage - 1)}
-            >
-              &lt;
-            </button>
 
-            {startPage > 1 && (
-              <>
-                <button
-                  className="pagination-button"
-                  onClick={() => handlePageChange(1)}
-                >
-                  1
-                </button>
-                {startPage > 2 }
-                  {startPage > 1000 && <span>...</span>}
-              </>
-            )}
 
-            {Array.from({ length: endPage - startPage + 1 }, (_, i) => (
-              <button
-                key={startPage + i}
-                className={`pagination-button ${
-                  currentPage === startPage + i ? "active-page" : ""
-                }`}
-                onClick={() => handlePageChange(startPage + i)}
-              >
-                {startPage + i}
-              </button>
-            ))}
 
-            {endPage < totalPages && (
-              <>
-                {endPage < totalPages - 1 && <span>...</span>}
-                <button
-                  className="pagination-button"
-                  onClick={() => handlePageChange(totalPages)}
-                >
-                  {totalPages}
-                </button>
-              </>
-            )}
 
-            <button
-              className="pagination-button"
-              disabled={currentPage === totalPages}
-              onClick={() => handlePageChange(currentPage + 1)}
-            >
-              &gt;
-            </button>
-          </div>
+
+
+
+      
+     <div className="pagination-containercalen">
+  <div className="pagination-infocal">
+    {`Showing ${indexOfFirstItem + 1} to ${Math.min(indexOfLastItem, sortedData.length)} of ${sortedData.length} records`}
+  </div>
+
+  <div className="pagination-sliderr">
+    {/* Prev button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === 1}
+      onClick={() => handlePageChange(currentPage - 1)}
+    >
+      &lt;
+    </button>
+
+    {/* First page + leading dots */}
+    {startPage > 1 && (
+      <>
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(1)}
+        >
+          1
+        </button>
+        {startPage > 2 && <span className="pagination-dots">...</span>}
+      </>
+    )}
+
+    {/* Visible pages */}
+    {Array.from({ length: endPage - startPage + 1 }, (_, i) => {
+      const page = startPage + i;
+      return (
+        <button
+          key={page}
+          className={`pagination-button ${
+            page === currentPage ? "active-page" : ""
+          }`}
+          onClick={() => handlePageChange(page)}
+        >
+          {page}
+        </button>
+      );
+    })}
+
+    {/* Trailing dots + last page */}
+    {endPage < totalPages && (
+      <>
+        {endPage < totalPages - 1 && <span className="pagination-dots">...</span>}
+        <button
+          className="pagination-button"
+          onClick={() => handlePageChange(totalPages)}
+        >
+          {totalPages}
+        </button>
+      </>
+    )}
+
+    {/* Next button */}
+    <button
+      className="pagination-button"
+      disabled={currentPage === totalPages}
+      onClick={() => handlePageChange(currentPage + 1)}
+    >
+      &gt;
+    </button>
+  </div>
 </div>
-        </div>
-        
-      </div>
+</div>
+</div>
     </div>
 
   );
