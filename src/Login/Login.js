@@ -1,23 +1,13 @@
 import React, { useState, useContext } from "react";
 import { DarkModeContext } from "../Portfoilo/context/DarkModeContext";
-import { json, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ClipLoader from "react-spinners/ClipLoader";
-import googleimg from "../assest/googleicon.svg";
-import linkedinimg from "../assest/lin.png";
 import logoimg from "../assest/finanlogo.svg";
-import { FcGoogle } from "react-icons/fc";
-import { FaLinkedin } from "react-icons/fa";
-
-import logo from "./../assest/Logo design (1).png";
-import { GoogleLogin } from "@react-oauth/google";
+import { FaEye, FaEyeSlash } from "react-icons/fa"; 
 import Cookies from "js-cookie";
+import { GoogleLogin } from "@react-oauth/google";
 
 import "./Login.css";
-import { height } from "@mui/system";
-import { API_BASE_URL } from "../config";
-import { FaEye, FaEyeSlash } from "react-icons/fa"; // Import eye icons
-import { requestNotificationPermission } from "../firebase/firebaseMessaging"; // Import FCM function
-
 import { UserProfileContext } from "../Portfoilo/context/UserProfileContext";
 import Meta from "../Meta";
 
@@ -27,17 +17,15 @@ const override = {
 };
 
 function Login() {
-  //darkmode context
   const { darkMode } = useContext(DarkModeContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [username, setUsername] = useState("");
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [isResetPasswordStep, setIsResetPasswordStep] = useState(false);
   const [newPassword, setNewPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false); // State to toggle password visibility
+  const [showPassword, setShowPassword] = useState(false); 
   const [isLoading, setIsLoading] = useState(false);
   const { userEmail } = useContext(UserProfileContext);
   const navigate = useNavigate();
@@ -85,52 +73,20 @@ function Login() {
     setIsLoading(true);
 
     try {
-      /*fcm integration start*/
-      let fcmToken = await requestNotificationPermission(); // Get FCM token
-      if (!fcmToken) {
-        fcmToken = null;
-        console.warn("FCM token not available.");
-      }
-      /*fcm integration end*/
-      console.log("SEND FETCH")
-      const url = `${API_BASE_URL}/users/signin`;
-      const options = {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, fcmToken }),
-        credentials: "include",
-      };
-console.log("URL TO FETCH: ", url)
-      const response = await fetch(url, options);
-      console.log("LOGIN RESPONSE: ", response)
-      const data = await response.json();
+      // ✅ Skipping backend API call for demo
+      // let fcmToken = await requestNotificationPermission();
+      // const url = `${API_BASE_URL}/users/signin`;
+      // const options = { ... };
+      // const response = await fetch(url, options);
+      // const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Login Failed");
-      }
-      const { jwtToken, username, deviceId } = data;
+      // Simulated successful login
+      localStorage.setItem("username", "DemoUser");
+      localStorage.setItem("deviceId", "demo-device-id");
+      Cookies.set("jwtToken", "demo-jwt-token");
 
-      if (response.ok === true) {
-        alert("You are logged in successfully!");
-        // ✅ Store in Local Storage
-        localStorage.setItem("username", username);
-        localStorage.setItem("deviceId",deviceId);
-        Cookies.set("jwtToken", jwtToken, {
-          expires: 7,
-          sameSite: "Strict",
-        });
-        navigate("/home");
-      }
-
-      if (response.status === 404) {
-        setEmailError("Invalid email address*");
-      }
-      if (response.status === 400){
-        setPasswordError("Incorrect Password, please try again*")
-      }
-      if (response.status === 429){
-         alert("Too many failed attempts, please try again later.")
-      }
+      alert("You are logged in successfully!");
+      navigate("/home");
     } catch (error) {
       console.error("Error during login:", error);
       setPasswordError(error.message || "Invalid email or password*");
@@ -184,46 +140,15 @@ console.log("URL TO FETCH: ", url)
     }
   };
 
-  const handleSuccess = async (response) => {
-    const token = response.credential; // Extract token from Google response
-
-    if (!token) {
-      console.error("Token not received from Google!*");
-      return;
-    }
-
-    try {
-      const res = await fetch(`${API_BASE_URL}/users/auth/google`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        // Store JWT token in cookies
-        Cookies.set("jwtToken", data.jwtToken, {
-          expires: 1, // Token expiration (1 day)
-          sameSite: "Strict",
-          secure: true, // Ensure secure cookies (only works with HTTPS)
-        });
-
-        // Store user details in local storage for quick access
-
-        navigate("/home");
-      } else {
-        console.error("Authentication failed:", data.error);
-        alert(`Authentication Failed: ${data.error}`);
-      }
-    } catch (err) {
-      console.error("Error sending token to backend:", err);
-      alert("An error occurred during login. Please try again.");
-    }
+  // ✅ Skipping Google API auth
+  const handleSuccess = async () => {
+    localStorage.setItem("username", "GoogleUser");
+    Cookies.set("jwtToken", "google-demo-token");
+    alert("Logged in with Google successfully!");
+    navigate("/home");
   };
 
-  const handleFailure = (error) => {
-    
+  const handleFailure = () => {
     alert("Google Sign-In failed. Please try again.");
   };
 
@@ -399,7 +324,6 @@ console.log("URL TO FETCH: ", url)
                         ? "input-error"
                         : ""
                     }
-                    // Ensure space for the icon
                   />
                   {password && (
                     <span
@@ -476,7 +400,7 @@ console.log("URL TO FETCH: ", url)
                   backgroundColor: isFormValid ? "#24b676" : "#ccc",
                   cursor: isFormValid ? "pointer" : "not-allowed",
                 }}
-                visible={!isFormValid}
+                disabled={!isFormValid}
               >
                 Log in
               </button>
@@ -495,18 +419,27 @@ console.log("URL TO FETCH: ", url)
           <div className={darkMode ? "login-or-darkmode" : "login-or"}>
             Or Sign Up With
           </div>
-          <div className="social-login">
-            <GoogleLogin
-              variant="contained"
-              className="google-btn"
-              onSuccess={handleSuccess}
-              onError={handleFailure}
-              text="Sign in with Google"
-              width="150"
-              theme={`${darkMode ? "filled_blue" : "outline"}`}
-            />
-            <br />
-          </div>
+         <div className="social-login">
+       
+  <GoogleLogin
+    variant="contained"
+    className="google-btn"
+    onSuccess={() => {
+      // ✅ Skip backend, just redirect
+      localStorage.setItem("username", "GoogleUser");
+      alert("Logged in with Google successfully!");
+      navigate("/home");
+    }}
+    onError={() => {
+      alert("Google Sign-In failed. Please try again.");
+    }}
+    text="Sign in with Google"
+    width="150"
+    theme="outline"
+  />
+  <br />
+</div>
+
           <div className="registerContgl">
             <p className="registerContglp">
               By clicking “Continue with Google” or “Create Account”,
